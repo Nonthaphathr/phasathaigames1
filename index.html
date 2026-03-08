@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เกมภาษามหาสนุก | โรงเรียนกระดุมทองวิทยา</title>
+<link rel="icon" type="image/png" href="https://nonthaphathr.github.io/uploadimg/logothaidepartment.png">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&family=Noto+Serif+Thai:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple-deep: #6B21A8;
+    --purple-mid: #9333EA;
+    --purple-soft: #C084FC;
+    --pink-light: #F9A8D4;
+    --pink-pale: #FDF2F8;
+    --white: #FFFFFF;
+    --glow-purple: rgba(147, 51, 234, 0.4);
+    --glow-pink: rgba(249, 168, 212, 0.4);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #3B0764 0%, #6B21A8 25%, #9333EA 50%, #C084FC 75%, #FDF2F8 100%);
+    background-size: 400% 400%;
+    animation: bgShift 12s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px 60px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* === Floating Particles === */
+  .particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: float linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.1; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Thai letter floating */
+  .thai-letter {
+    position: fixed;
+    font-family: 'Noto Serif Thai', serif;
+    font-size: clamp(20px, 3vw, 40px);
+    color: rgba(255,255,255,0.08);
+    pointer-events: none;
+    z-index: 0;
+    animation: floatLetter linear infinite;
+  }
+
+  @keyframes floatLetter {
+    0% { transform: translateY(110vh); opacity: 0; }
+    5% { opacity: 1; }
+    95% { opacity: 0.5; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+  }
+
+  /* === Glassmorphism Card Container === */
+  .card-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* === Header Glass Card === */
+  .header-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 28px 28px 0 0;
+    padding: 36px 32px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(107, 33, 168, 0.3), inset 0 1px 0 rgba(255,255,255,0.3);
+    animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  @keyframes slideDown {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .header-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(192, 132, 252, 0.15) 0%, transparent 60%),
+                radial-gradient(circle at 70% 50%, rgba(249, 168, 212, 0.12) 0%, transparent 60%);
+    animation: shimmer 8s ease infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg); }
+  }
+
+  /* === Logos Row === */
+  .logos-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* === Logo Thai Department (white bg pill) === */
+  .logo-thai-wrap {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-shadow:
+      0 0 0 3px rgba(255,255,255,0.5),
+      0 0 0 6px rgba(192,132,252,0.35),
+      0 6px 20px rgba(107,33,168,0.4);
+    animation: fadeInSide 0.8s ease 0.3s forwards;
+    opacity: 0;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .logo-thai-wrap:hover {
+    transform: scale(1.08) rotate(3deg);
+    box-shadow:
+      0 0 0 3px rgba(255,255,255,0.7),
+      0 0 0 6px rgba(192,132,252,0.5),
+      0 10px 30px rgba(107,33,168,0.5);
+  }
+
+  .logo-thai-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @keyframes fadeInSide {
+    to { opacity: 1; }
+  }
+
+  /* === Logo === */
+  .logo-wrap {
+    position: relative;
+    display: inline-block;
+  }
+
+  .logo-ring {
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #C084FC, #F9A8D4, #FFFFFF, #9333EA, #C084FC);
+    animation: spin 6s linear infinite;
+    padding: 3px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .logo-ring::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: rgba(107, 33, 168, 0.6);
+  }
+
+  .logo-img {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    display: block;
+    border: 3px solid rgba(255,255,255,0.5);
+  }
+
+  /* === Title === */
+  .main-title {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: clamp(22px, 5vw, 28px);
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 0 0 20px rgba(192,132,252,0.8), 0 2px 4px rgba(0,0,0,0.3);
+    line-height: 1.3;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+    letter-spacing: 0.02em;
+  }
+
+  .main-title span {
+    background: linear-gradient(90deg, #FFFFFF 0%, #F9A8D4 50%, #FFFFFF 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: textShine 3s linear infinite;
+  }
+
+  @keyframes textShine {
+    to { background-position: 200% center; }
+  }
+
+  .school-name {
+    font-size: clamp(12px, 2.5vw, 14px);
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 4px;
+  }
+
+  .school-name strong {
+    color: #F9A8D4;
+    font-weight: 700;
+  }
+
+  .dev-credit {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    position: relative;
+    z-index: 2;
+    margin-top: 2px;
+  }
+
+  /* === Divider === */
+  .divider-card {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), rgba(249,168,212,0.6), rgba(255,255,255,0.4), transparent);
+    position: relative;
+    z-index: 10;
+  }
+
+  /* === Links Section === */
+  .links-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-top: none;
+    border-radius: 0 0 28px 28px;
+    padding: 28px 28px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 20px 60px rgba(59, 7, 100, 0.4), inset 0 -1px 0 rgba(255,255,255,0.1);
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: -4px;
+  }
+
+  /* === Game Link Card === */
+  .game-link {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 22px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    text-decoration: none;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: fadeSlideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .game-link:nth-child(2) { animation-delay: 0.15s; }
+  .game-link:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes fadeSlideUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .game-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .game-link.bingo::before {
+    background: linear-gradient(135deg, rgba(147,51,234,0.4) 0%, rgba(192,132,252,0.2) 100%);
+  }
+
+  .game-link.chef::before {
+    background: linear-gradient(135deg, rgba(219,39,119,0.4) 0%, rgba(249,168,212,0.2) 100%);
+  }
+
+  .game-link:hover::before { opacity: 1; }
+
+  .game-link::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    transform: skewX(-20deg);
+    transition: 0.6s ease;
+  }
+
+  .game-link:hover::after {
+    left: 130%;
+  }
+
+  .game-link:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: rgba(255,255,255,0.4);
+    box-shadow: 0 16px 40px rgba(107, 33, 168, 0.4), 0 0 0 1px rgba(255,255,255,0.15);
+  }
+
+  .game-link:active {
+    transform: translateY(-1px) scale(0.99);
+  }
+
+  /* === Icon Box === */
+  .icon-box {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .game-link:hover .icon-box {
+    transform: scale(1.15) rotate(-5deg);
+  }
+
+  .icon-box.bingo-icon {
+    background: linear-gradient(135deg, #7C3AED, #A855F7);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+  }
+
+  .icon-box.chef-icon {
+    background: linear-gradient(135deg, #BE185D, #EC4899);
+    box-shadow: 0 6px 20px rgba(190, 24, 93, 0.5);
+  }
+
+  /* === Link Text === */
+  .link-text-wrap {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .link-title {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: clamp(15px, 3vw, 17px);
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .link-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.4;
+  }
+
+  /* === Arrow Icon === */
+  .arrow-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+  }
+
+  .game-link:hover .arrow-icon {
+    background: rgba(255,255,255,0.3);
+    transform: translateX(4px);
+  }
+
+  .arrow-icon svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* === Decorative Badge === */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 6px;
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #86EFAC;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* === Footer === */
+  .footer {
+    margin-top: 28px;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    animation: fadeIn 1s ease 0.8s forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .footer p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.05em;
+  }
+
+  .footer .heart {
+    color: #F9A8D4;
+    animation: heartbeat 1.5s ease infinite;
+    display: inline-block;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+  }
+
+  /* === Stars decoration === */
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle ease infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 0.8; transform: scale(1); }
+  }
+
+  /* === QR Button === */
+  .qr-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1.5px dashed rgba(255,255,255,0.35);
+    border-radius: 14px;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.03em;
+    animation: fadeSlideUp 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.35s forwards;
+    opacity: 0;
+  }
+
+  .qr-btn:hover {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.6);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(107,33,168,0.3);
+  }
+
+  .qr-btn:active { transform: translateY(0); }
+
+  /* === QR Modal === */
+  .qr-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(30,0,60,0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: modalIn 0.25s ease;
+  }
+
+  .qr-modal.open { display: flex; }
+
+  @keyframes modalIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .qr-modal-card {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 26px;
+    padding: 36px 32px 30px;
+    text-align: center;
+    position: relative;
+    max-width: 300px;
+    width: 100%;
+    box-shadow: 0 24px 60px rgba(59,7,100,0.6), inset 0 1px 0 rgba(255,255,255,0.3);
+    animation: cardPop 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes cardPop {
+    from { transform: scale(0.8); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .qr-close {
+    position: absolute;
+    top: 14px; right: 16px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .qr-close:hover { background: rgba(255,255,255,0.3); }
+
+  .qr-modal-title {
+    font-family: 'Noto Serif Thai', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .qr-modal-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 22px;
+  }
+
+  .qr-img-wrap {
+    background: white;
+    border-radius: 16px;
+    padding: 12px;
+    display: inline-block;
+    box-shadow: 0 8px 30px rgba(107,33,168,0.3);
+    margin-bottom: 16px;
+  }
+
+  .qr-url {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    word-break: break-all;
+  }
+
+  /* === Logo Transition Overlay === */
+  .logo-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .logo-overlay.active {
+    pointer-events: all;
+  }
+
+  .overlay-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #3B0764 0%, #1a0035 60%, #000010 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .logo-overlay.active .overlay-bg {
+    opacity: 1;
+  }
+
+  .logo-transition-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .logo-fly {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(192,132,252,0.9)) drop-shadow(0 0 60px rgba(147,51,234,0.6));
+    opacity: 0;
+    transform: scale(0.2) rotate(-180deg) translateX(-120vw);
+  }
+
+  /* Stage 1: fly in from left */
+  .logo-fly.fly-in {
+    animation: logoFlyIn 0.7s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+
+  @keyframes logoFlyIn {
+    0%   { opacity: 0; transform: scale(0.3) rotate(-180deg) translateX(-120vw); }
+    60%  { opacity: 1; transform: scale(1.15) rotate(10deg) translateX(0); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg) translateX(0); }
+  }
+
+  /* Stage 2: pulse glow */
+  .logo-fly.pulse {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateX(0);
+    animation: logoPulse 0.5s ease forwards;
+  }
+
+  @keyframes logoPulse {
+    0%   { transform: scale(1); filter: drop-shadow(0 0 30px rgba(192,132,252,0.9)); }
+    50%  { transform: scale(1.2); filter: drop-shadow(0 0 60px rgba(249,168,212,1)) drop-shadow(0 0 100px rgba(192,132,252,0.8)); }
+    100% { transform: scale(1.05); filter: drop-shadow(0 0 40px rgba(192,132,252,0.9)); }
+  }
+
+  /* Stage 3: fly out to right */
+  .logo-fly.fly-out {
+    animation: logoFlyOut 0.6s cubic-bezier(0.55,0,1,0.45) forwards;
+  }
+
+  @keyframes logoFlyOut {
+    0%   { opacity: 1; transform: scale(1.05) rotate(0deg) translateX(0); }
+    100% { opacity: 0; transform: scale(0.3) rotate(180deg) translateX(120vw); }
+  }
+
+  .overlay-text {
+    color: white;
+    font-family: 'Noto Serif Thai', serif;
+    font-size: clamp(16px, 4vw, 22px);
+    font-weight: 700;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(16px);
+    text-shadow: 0 0 20px rgba(192,132,252,0.8);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    letter-spacing: 0.04em;
+  }
+
+  .logo-overlay.show-text .overlay-text {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* sparkle burst */
+  .overlay-spark {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkFly 0.8s ease forwards;
+  }
+
+  @keyframes sparkFly {
+    0%   { opacity: 1; transform: translate(0,0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+  }
+
+  .overlay-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* === Responsive === */
+  @media (max-width: 480px) {
+    body { padding: 24px 14px 48px; }
+    .header-card { padding: 28px 20px 22px; border-radius: 22px 22px 0 0; }
+    .links-card { padding: 20px 16px 28px; border-radius: 0 0 22px 22px; }
+    .game-link { padding: 16px 16px; gap: 14px; }
+    .icon-box { width: 50px; height: 50px; font-size: 22px; border-radius: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<!-- Thai letters floating -->
+<div id="thaiLetters"></div>
+
+<div class="card-container">
+
+  <!-- Header -->
+  <div class="header-card">
+    <div class="logos-row">
+      <!-- Logo 1: School -->
+      <div class="logo-wrap">
+        <div class="logo-ring"></div>
+        <img class="logo-img"
+             src="https://nonthaphathr.github.io/uploadimg/logoschool.png"
+             alt="โรงเรียนกระดุมทองวิทยา"
+             onerror="this.style.display='none'; this.parentNode.querySelector('.logo-fallback').style.display='flex'">
+        <div class="logo-fallback" style="display:none; width:88px; height:88px; border-radius:50%; background:linear-gradient(135deg,#7C3AED,#EC4899); align-items:center; justify-content:center; font-size:32px; position:relative; z-index:2; border:3px solid rgba(255,255,255,0.5);">📚</div>
+      </div>
+
+      <!-- Logo 2: Thai Department (white bg) -->
+      <div class="logo-thai-wrap">
+        <img class="logo-thai-img"
+             src="https://nonthaphathr.github.io/uploadimg/logothaidepartment.png"
+             alt="กลุ่มสาระภาษาไทย"
+             onerror="this.style.opacity='0'">
+      </div>
+    </div>
+    
+    <h1 class="main-title"><span>เกมภาษามหาสนุก</span></h1>
+    <p class="main-title" style="font-size:clamp(14px,3.5vw,18px); margin-top:-4px; margin-bottom:10px;">
+      <span>กลุ่มสาระการเรียนรู้ภาษาไทย</span>
+    </p>
+    <p class="school-name">
+      <strong>โรงเรียนกระดุมทองวิทยา</strong><br>
+      สังกัดองค์การบริหารส่วนจังหวัดศรีสะเกษ
+    </p>
+    <p class="dev-credit">พัฒนาโดย ครูนนทพัทธ์ หิรัญเรือง</p>
+  </div>
+
+  <div class="divider-card"></div>
+
+  <!-- Links -->
+  <div class="links-card">
+    <p class="section-label">🎮 เลือกเกมที่ต้องการเล่น</p>
+
+    <!-- Bingo -->
+    <a class="game-link bingo" href="https://nonthaphathr.github.io/bingochanitkham/" target="_blank" rel="noopener">
+      <div class="icon-box bingo-icon" style="padding:0; overflow:hidden; background:none; box-shadow:0 6px 20px rgba(124,58,237,0.5);">
+        <img src="https://nonthaphathr.github.io/uploadimg/logobingo.png" alt="บิงโก"
+             style="width:100%; height:100%; object-fit:cover; border-radius:16px;"
+             onerror="this.parentNode.innerHTML='🎯'; this.parentNode.style.background='linear-gradient(135deg,#7C3AED,#A855F7)'; this.parentNode.style.fontSize='26px'; this.parentNode.style.display='flex'; this.parentNode.style.alignItems='center'; this.parentNode.style.justifyContent='center';">
+      </div>
+      <div class="link-text-wrap">
+        <div class="link-title">เกมบิงโกชนิดของคำ</div>
+        <div class="link-desc">ฝึกจำแนกชนิดของคำภาษาไทย<br>ผ่านการเล่นบิงโกสุดมันส์</div>
+        <div class="badge"><span class="badge-dot"></span> พร้อมเล่น</div>
+      </div>
+      <div class="arrow-icon">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </a>
+
+    <!-- Chef -->
+    <div class="game-link-wrap" style="width:100%; display:flex; flex-direction:column; gap:10px;">
+      <a class="game-link chef" href="https://nonthaphathr.github.io/khampenkhamtaigame/" target="_blank" rel="noopener">
+        <div class="icon-box chef-icon" style="padding:0; overflow:hidden; background:none; box-shadow:0 6px 20px rgba(190,24,93,0.5);">
+          <img src="https://nonthaphathr.github.io/uploadimg/logokhampenkhamtui.png" alt="เชฟคำเป็น"
+               style="width:100%; height:100%; object-fit:cover; border-radius:16px;"
+               onerror="this.parentNode.innerHTML='👨‍🍳'; this.parentNode.style.background='linear-gradient(135deg,#BE185D,#EC4899)'; this.parentNode.style.fontSize='26px'; this.parentNode.style.display='flex'; this.parentNode.style.alignItems='center'; this.parentNode.style.justifyContent='center';">
+        </div>
+        <div class="link-text-wrap">
+          <div class="link-title">เกมเชฟคำเป็น ร้านอาหารคำตาย</div>
+          <div class="link-desc">จัดการร้านอาหาร<br>ด้วยการแยก คำเป็น–คำตาย ให้ถูกต้อง</div>
+          <div class="badge"><span class="badge-dot"></span> พร้อมเล่น</div>
+        </div>
+        <div class="arrow-icon">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </a>
+      <button class="qr-btn" onclick="openQR()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+          <line x1="14" y1="14" x2="14" y2="14"/><line x1="17" y1="14" x2="17" y2="14"/>
+          <line x1="14" y1="17" x2="14" y2="17"/><line x1="17" y1="17" x2="17" y2="17"/>
+          <line x1="20" y1="14" x2="20" y2="14"/><line x1="20" y1="17" x2="20" y2="17"/>
+          <line x1="14" y1="20" x2="14" y2="20"/><line x1="17" y1="20" x2="20" y2="20"/>
+        </svg>
+        สแกน QR Code เพื่อเล่นเกมนี้
+      </button>
+    </div>
+
+    <!-- QR Modal -->
+    <div id="qrModal" class="qr-modal" onclick="closeQR(event)">
+      <div class="qr-modal-card" onclick="event.stopPropagation()">
+        <button class="qr-close" onclick="closeQR()">✕</button>
+        <p class="qr-modal-title">สแกน QR เพื่อเล่น</p>
+        <p class="qr-modal-sub">เกมเชฟคำเป็น ร้านอาหารคำตาย</p>
+        <div class="qr-img-wrap">
+          <div id="qrCanvas"></div>
+        </div>
+        <p class="qr-url">nonthaphathr.github.io/khampenkhamtaigame/</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>สร้างด้วย <span class="heart">♥</span> เพื่อนักเรียนทุกคน</p>
+  <p style="margin-top:4px;">© 2568 โรงเรียนกระดุมทองวิทยา</p>
+</div>
+
+<!-- Logo Transition Overlay -->
+<div id="logoOverlay" class="logo-overlay">
+  <div class="overlay-bg"></div>
+  <div class="logo-transition-wrap">
+    <img class="logo-fly" id="logoFly"
+         src="https://nonthaphathr.github.io/uploadimg/logothaidepartment.png"
+         alt="transition logo">
+    <div class="overlay-text" id="overlayText"></div>
+  </div>
+  <div class="overlay-particles" id="overlayParticles"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// === Stars ===
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  s.style.cssText = `
+    left: ${Math.random()*100}%;
+    top: ${Math.random()*100}%;
+    animation-duration: ${2 + Math.random()*4}s;
+    animation-delay: ${Math.random()*4}s;
+    width: ${1 + Math.random()*2.5}px;
+    height: ${1 + Math.random()*2.5}px;
+  `;
+  starsEl.appendChild(s);
+}
+
+// === Particles ===
+const particlesEl = document.getElementById('particles');
+const colors = ['rgba(192,132,252,0.4)','rgba(249,168,212,0.4)','rgba(255,255,255,0.3)','rgba(167,139,250,0.35)'];
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = 8 + Math.random() * 30;
+  p.style.cssText = `
+    left: ${Math.random()*100}%;
+    width: ${size}px;
+    height: ${size}px;
+    background: ${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration: ${10 + Math.random()*20}s;
+    animation-delay: ${Math.random()*15}s;
+  `;
+  particlesEl.appendChild(p);
+}
+
+// === Floating Thai Letters ===
+const thaiLettersEl = document.getElementById('thaiLetters');
+const letters = ['ก','ข','ค','ง','จ','ช','ซ','ด','ต','น','บ','ป','พ','ม','ย','ร','ล','ว','ส','ห','อ','ะ','า','ิ','ี','ุ','ู','เ','แ','โ'];
+for (let i = 0; i < 15; i++) {
+  const el = document.createElement('div');
+  el.className = 'thai-letter';
+  el.textContent = letters[Math.floor(Math.random()*letters.length)];
+  el.style.cssText = `
+    left: ${Math.random()*100}%;
+    animation-duration: ${15 + Math.random()*20}s;
+    animation-delay: ${Math.random()*15}s;
+  `;
+  thaiLettersEl.appendChild(el);
+}
+
+// === Logo Transition on Game Link Click ===
+const LOGO_URL = 'https://nonthaphathr.github.io/uploadimg/logothaidepartment.png';
+
+function spawnSparks(container, count = 20) {
+  const cx = window.innerWidth / 2;
+  const cy = window.innerHeight / 2;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'overlay-spark';
+    const angle = (i / count) * 360;
+    const dist = 80 + Math.random() * 120;
+    const tx = Math.cos(angle * Math.PI / 180) * dist + 'px';
+    const ty = Math.sin(angle * Math.PI / 180) * dist + 'px';
+    const colors = ['#C084FC','#F9A8D4','#FFFFFF','#A855F7','#FBBF24'];
+    s.style.cssText = `
+      left:${cx - 3}px; top:${cy - 3}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --tx:${tx}; --ty:${ty};
+      animation-delay:${Math.random()*0.2}s;
+      width:${4+Math.random()*6}px; height:${4+Math.random()*6}px;
+    `;
+    container.appendChild(s);
+    setTimeout(() => s.remove(), 1100);
+  }
+}
+
+function playLogoTransition(url, label) {
+  const overlay   = document.getElementById('logoOverlay');
+  const logo      = document.getElementById('logoFly');
+  const textEl    = document.getElementById('overlayText');
+  const particles = document.getElementById('overlayParticles');
+
+  textEl.textContent = label;
+  overlay.classList.add('active');
+  overlay.style.opacity = '1';
+
+  // Stage 1 — fly in
+  logo.className = 'logo-fly fly-in';
+  setTimeout(() => {
+    // Stage 2 — pulse + show text + sparks
+    logo.className = 'logo-fly pulse';
+    overlay.classList.add('show-text');
+    spawnSparks(particles, 28);
+
+    setTimeout(() => {
+      // Stage 3 — fly out
+      logo.className = 'logo-fly fly-out';
+      overlay.classList.remove('show-text');
+
+      setTimeout(() => {
+        // Navigate
+        window.open(url, '_blank');
+        // Fade overlay out
+        overlay.style.transition = 'opacity 0.4s ease';
+        overlay.style.opacity = '0';
+        setTimeout(() => {
+          overlay.classList.remove('active');
+          overlay.style.transition = '';
+          logo.className = 'logo-fly';
+          textEl.textContent = '';
+        }, 420);
+      }, 550);
+    }, 700);
+  }, 720);
+}
+
+// Intercept all game-link clicks
+document.querySelectorAll('.game-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const href  = this.getAttribute('href');
+    const title = this.querySelector('.link-title')?.textContent || 'กำลังเปิดเกม...';
+
+    // Ripple
+    const ripple = document.createElement('span');
+    const rect = this.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 2;
+    ripple.style.cssText = `
+      position:absolute; border-radius:50%;
+      width:${size}px; height:${size}px;
+      left:${e.clientX - rect.left - size/2}px;
+      top:${e.clientY - rect.top - size/2}px;
+      background:rgba(255,255,255,0.2);
+      transform:scale(0); pointer-events:none;
+      animation:rippleAnim 0.6s ease forwards;
+      z-index:0;
+    `;
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 700);
+
+    // Logo transition
+    playLogoTransition(href, title);
+  });
+});
+
+// === QR Code Modal ===
+const QR_URL = 'https://nonthaphathr.github.io/khampenkhamtaigame/';
+let qrGenerated = false;
+
+function openQR() {
+  const modal = document.getElementById('qrModal');
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  if (!qrGenerated) {
+    const container = document.getElementById('qrCanvas');
+    container.innerHTML = '';
+    new QRCode(container, {
+      text: QR_URL,
+      width: 200,
+      height: 200,
+      colorDark: '#3B0764',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H
+    });
+    qrGenerated = true;
+  }
+}
+
+function closeQR(e) {
+  if (!e || e.target === document.getElementById('qrModal')) {
+    document.getElementById('qrModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+// Close on Escape key
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeQR(); });
+
+// Inject ripple keyframes
+const style = document.createElement('style');
+style.textContent = `@keyframes rippleAnim { to { transform:scale(1); opacity:0; } }`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>
